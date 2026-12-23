@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="House of Lohitya — carpets, rugs and bespoke curtains. Coming soon." />
+<link rel="icon" href="data:," />
+<title>House of Lohitya — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 78% 12%, rgba(193,102,62,.34), transparent 55%),
+      radial-gradient(90% 80% at 12% 88%, rgba(201,162,75,.22), transparent 55%),
+      linear-gradient(160deg, #183128 0%, #0f2019 52%, #0a1812 100%);
+    color: #f3ead8;
+    font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  #weave {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: crosshair;
+  }
+  .veil {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(72% 62% at 50% 47%, rgba(9,22,17,.58) 0%, rgba(9,22,17,.28) 55%, transparent 78%);
+  }
+  .arch {
+    position: fixed; left: 50%; top: 50%;
+    height: min(92svh, 880px); aspect-ratio: 5 / 8;
+    transform: translate(-50%, -50%);
+    pointer-events: none; opacity: .5;
+  }
+  main {
+    position: relative; z-index: 2;
+    min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 28px 22px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    pointer-events: none;
+  }
+  main a { pointer-events: auto; }
+  .mark {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px; line-height: 1; color: #c9a24b;
+    border: 1px solid rgba(201,162,75,.55);
+    width: 52px; height: 64px;
+    border-radius: 26px 26px 4px 4px;
+    display: grid; place-items: center;
+    margin-bottom: 22px;
+    background: rgba(10,24,18,.35);
+  }
+  .eyebrow {
+    margin: 0 0 14px; font-size: 11px; font-weight: 500;
+    letter-spacing: .42em; text-indent: .42em; text-transform: uppercase;
+    color: #d8b96a;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(52px, 13.5vw, 128px);
+    line-height: .95; letter-spacing: .14em; text-indent: .14em;
+    color: #f6efdd;
+    text-shadow: 0 2px 34px rgba(0,0,0,.45);
+  }
+  h1 .house {
+    display: block;
+    font-style: italic; font-weight: 500;
+    font-size: .40em; line-height: 1.1;
+    letter-spacing: .05em; text-indent: 0;
+    color: #d8b96a;
+    margin-bottom: .10em;
+  }
+  .soon {
+    margin: 10px 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic; font-weight: 500;
+    font-size: clamp(26px, 6vw, 42px);
+    color: #e0a37c;
+  }
+  .rule {
+    display: flex; align-items: center; gap: 14px;
+    margin: 26px 0 22px; width: min(340px, 72vw);
+  }
+  .rule::before, .rule::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,162,75,.8));
+  }
+  .rule::after { background: linear-gradient(90deg, rgba(201,162,75,.8), transparent); }
+  .rule span {
+    width: 7px; height: 7px; background: #c1663e;
+    transform: rotate(45deg); flex: none;
+  }
+  .craft {
+    margin: 0; font-size: clamp(13px, 3.6vw, 16px); font-weight: 400;
+    letter-spacing: .34em; text-indent: .34em; text-transform: uppercase;
+    color: #f3ead8; line-height: 1.9;
+  }
+  .lede {
+    margin: 16px 0 0; max-width: 46ch;
+    font-size: clamp(15px, 4vw, 17px); font-weight: 300; line-height: 1.65;
+    color: rgba(243,234,216,.88);
+  }
+  .actions {
+    margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 52px; padding: 14px 28px;
+    font-size: 13px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
+    text-decoration: none; border-radius: 999px;
+    transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-wa { background: #c1663e; color: #fff7ea; border: 1px solid #c1663e; }
+  .btn-wa:hover, .btn-wa:focus-visible { background: #d1754a; transform: translateY(-2px); }
+  .btn-mail {
+    background: rgba(10,24,18,.4); color: #f3ead8;
+    border: 1px solid rgba(201,162,75,.65);
+  }
+  .btn-mail:hover, .btn-mail:focus-visible { border-color: #c9a24b; color: #e8cf8f; transform: translateY(-2px); }
+  .btn:focus-visible { outline: 2px solid #e8cf8f; outline-offset: 3px; }
+  .hint {
+    margin: 30px 0 0; font-size: 11px; letter-spacing: .3em; text-indent: .3em;
+    text-transform: uppercase; color: rgba(243,234,216,.55);
+  }
+  @media (max-height: 640px) {
+    .mark { display: none; }
+    .hint { display: none; }
+    .lede { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="weave" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<svg class="arch" viewBox="0 0 500 800" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+  <path d="M40 790 V300 A210 210 0 0 1 460 300 V790" stroke="#c9a24b" stroke-width="1.4"/>
+  <path d="M72 790 V308 A178 178 0 0 1 428 308 V790" stroke="#c9a24b" stroke-width="1" opacity=".55"/>
+  <path d="M104 790 V316 A146 146 0 0 1 396 316 V790" stroke="#c1663e" stroke-width="1" opacity=".5"/>
+</svg>
+
+<main>
+  <div class="mark" aria-hidden="true">L</div>
+  <p class="eyebrow">The loom is warming</p>
+  <h1><span class="house">House of</span>LOHITYA</h1>
+  <p class="soon">Coming soon</p>
+  <div class="rule" aria-hidden="true"><span></span></div>
+  <p class="craft">Carpets &nbsp;·&nbsp; Rugs &nbsp;·&nbsp; Bespoke Curtains</p>
+  <p class="lede">A considered collection of woven textures for homes that
+    gather people in. Our shop is being threaded together — until it opens,
+    write to us and we will help you find your piece.</p>
+  <div class="actions">
+    <a class="btn btn-wa" href="https://wa.me/919864000168?text=Hello%20House%20of%20Lohitya%2C%20I%27d%20like%20to%20enquire%20about%20your%20carpets%2C%20rugs%20and%20bespoke%20curtains." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+      Enquire on WhatsApp
+    </a>
+    <a class="btn btn-mail" href="mailto:abinash@lohitya.com?subject=House%20of%20Lohitya%20enquiry">abinash@lohitya.com</a>
+  </div>
+  <p class="hint">Move to stir the threads · Tap to send a ripple</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var canvas = document.getElementById("weave");
+  var gl = canvas.getContext("webgl", { antialias: false, alpha: false }) ||
+           canvas.getContext("experimental-webgl");
+  if (!gl) return; /* CSS gradient backdrop remains */
+
+  var VERT = [
+    "attribute vec2 p;",
+    "void main(){ gl_Position = vec4(p, 0.0, 1.0); }"
+  ].join("\n");
+
+  var FRAG = [
+    "precision highp float;",
+    "uniform vec2 uRes;",
+    "uniform float uTime;",
+    "uniform vec2 uMouse;",     /* aspect-corrected, y up */
+    "uniform float uStir;",     /* pointer energy 0..1 */
+    "uniform vec2 uTap;",
+    "uniform float uTapAge;",   /* seconds since tap, large when idle */
+    "",
+    "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }",
+    "float noise(vec2 p){",
+    "  vec2 i = floor(p), f = fract(p);",
+    "  vec2 u = f * f * (3.0 - 2.0 * f);",
+    "  return mix(mix(hash(i), hash(i + vec2(1,0)), u.x),",
+    "             mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), u.x), u.y);",
+    "}",
+    "float fbm(vec2 p){",
+    "  float v = 0.0, a = 0.55;",
+    "  for (int i = 0; i < 5; i++){ v += a * noise(p); p = p * 2.03 + vec2(11.3, 7.1); a *= 0.5; }",
+    "  return v;",
+    "}",
+    "",
+    "void main(){",
+    "  vec2 uv = (gl_FragCoord.xy * 2.0 - uRes) / min(uRes.x, uRes.y);",
+    "  float t = uTime * 0.055;",
+    "",
+    "  /* pointer pulls the cloth: swirl + lift near the cursor */",
+    "  vec2 toM = uv - uMouse;",
+    "  float dM = length(toM);",
+    "  float pull = exp(-dM * dM * 2.6) * (0.35 + 0.85 * uStir);",
+    "  vec2 swirl = vec2(-toM.y, toM.x) / max(dM, 0.001);",
+    "  vec2 p = uv + swirl * pull * 0.16 - toM * pull * 0.10;",
+    "",
+    "  /* tap ripple travelling through the weave */",
+    "  float dT = length(uv - uTap);",
+    "  float ring = exp(-pow((dT - uTapAge * 0.85) * 6.0, 2.0)) * exp(-uTapAge * 1.5);",
+    "  p += normalize(uv - uTap + 0.0001) * ring * 0.05;",
+    "",
+    "  /* flowing domain-warped threads */",
+    "  vec2 q = vec2(fbm(p * 1.35 + vec2(t, -t * 0.7)),",
+    "                fbm(p * 1.35 + vec2(-t * 0.8, t * 0.6) + 4.7));",
+    "  vec2 r = vec2(fbm(p * 1.35 + 2.4 * q + vec2(t * 1.4, 0.0)),",
+    "                fbm(p * 1.35 + 2.4 * q + vec2(0.0, -t * 1.2) + 9.2));",
+    "  float f = fbm(p * 1.35 + 2.6 * r);",
+    "",
+    "  vec3 deep  = vec3(0.043, 0.110, 0.082);",  /* deep green */
+    "  vec3 moss  = vec3(0.118, 0.263, 0.196);",
+    "  vec3 terra = vec3(0.757, 0.400, 0.243);",
+    "  vec3 clay  = vec3(0.545, 0.263, 0.161);",
+    "  vec3 gold  = vec3(0.788, 0.635, 0.294);",
+    "  vec3 ivory = vec3(0.953, 0.918, 0.847);",
+    "",
+    "  vec3 col = mix(deep, moss, smoothstep(0.25, 0.85, f));",
+    "  col = mix(col, clay,  smoothstep(0.45, 0.95, length(q)) * 0.55);",
+    "  col = mix(col, terra, smoothstep(0.55, 1.05, r.x) * 0.50);",
+    "",
+    "  /* woven warp & weft, bent by the flow */",
+    "  vec2 weaveUv = (p + r * 0.55) * 46.0;",
+    "  float warp = sin(weaveUv.x * 3.14159);",
+    "  float weft = sin(weaveUv.y * 3.14159);",
+    "  float over = step(0.0, sin(floor(weaveUv.x) * 3.14159 + floor(weaveUv.y) * 3.14159));",
+    "  float thread = mix(abs(weft), abs(warp), over);",
+    "  col *= 0.90 + 0.16 * thread;",
+    "",
+    "  /* gold thread catching light along the flow lines */",
+    "  float band = abs(fract(f * 5.0 + r.y * 1.5) - 0.5);",
+    "  float goldLine = smoothstep(0.035, 0.0, band) * smoothstep(0.35, 0.8, f);",
+    "  col = mix(col, gold, goldLine * 0.55);",
+    "",
+    "  /* warm glow where the hand stirs, and on the ripple crest */",
+    "  col = mix(col, terra, pull * 0.28);",
+    "  col += gold * ring * 0.35;",
+    "  col = mix(col, ivory, smoothstep(0.92, 1.25, f) * 0.18);",
+    "",
+    "  /* vignette */",
+    "  float vig = smoothstep(1.75, 0.45, length(uv * vec2(0.72, 1.0)));",
+    "  col *= mix(0.62, 1.06, vig);",
+    "",
+    "  gl_FragColor = vec4(col, 1.0);",
+    "}"
+  ].join("\n");
+
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+    return s;
+  }
+  var vs = compile(gl.VERTEX_SHADER, VERT);
+  var fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return;
+  var prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  var uRes = gl.getUniformLocation(prog, "uRes");
+  var uTime = gl.getUniformLocation(prog, "uTime");
+  var uMouse = gl.getUniformLocation(prog, "uMouse");
+  var uStir = gl.getUniformLocation(prog, "uStir");
+  var uTap = gl.getUniformLocation(prog, "uTap");
+  var uTapAge = gl.getUniformLocation(prog, "uTapAge");
+
+  var W = 0, H = 0;
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    W = Math.round(window.innerWidth * dpr);
+    H = Math.round(window.innerHeight * dpr);
+    canvas.width = W; canvas.height = H;
+    gl.viewport(0, 0, W, H);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function toShader(x, y) {
+    var m = Math.min(window.innerWidth, window.innerHeight);
+    return [ (x * 2 - window.innerWidth) / m, (window.innerHeight - y * 2) / m ];
+  }
+
+  var mouse = [0, 0.15], target = [0, 0.15], stir = 0, stirTarget = 0;
+  var tap = [0, 0], tapAt = -10;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  window.addEventListener("pointermove", function (e) {
+    var prev = target;
+    target = toShader(e.clientX, e.clientY);
+    var speed = Math.hypot(target[0] - prev[0], target[1] - prev[1]);
+    stirTarget = Math.min(1, stirTarget + speed * 2.4);
+    if (reduced) draw(performance.now() / 1000);
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", function (e) {
+    if (e.target.closest && e.target.closest("a")) return;
+    tap = toShader(e.clientX, e.clientY);
+    target = tap;
+    tapAt = performance.now() / 1000;
+    stirTarget = 1;
+    if (reduced) draw(tapAt);
+  }, { passive: true });
+
+  function draw(now) {
+    mouse[0] += (target[0] - mouse[0]) * 0.06;
+    mouse[1] += (target[1] - mouse[1]) * 0.06;
+    stir += (stirTarget - stir) * 0.08;
+    stirTarget *= 0.94;
+    gl.uniform2f(uRes, W, H);
+    gl.uniform1f(uTime, reduced ? 14.0 : now);
+    gl.uniform2f(uMouse, mouse[0], mouse[1]);
+    gl.uniform1f(uStir, stir);
+    gl.uniform2f(uTap, tap[0], tap[1]);
+    gl.uniform1f(uTapAge, reduced ? 10.0 : Math.min(now - tapAt, 10.0));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  if (reduced) {
+    draw(0);
+    window.addEventListener("resize", function () { draw(0); });
+  } else {
+    (function loop() {
+      requestAnimationFrame(loop);
+      if (!document.hidden) draw(performance.now() / 1000);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
